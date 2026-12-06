@@ -3,123 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NDC Nkawkaw Constituency | Database</title>
+<title>Nkawkaw Constituency - NDC Membership Register</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  .ndc-green{background:#006400}.ndc-red{background:#DC2626}
-  .hero-bg{background:linear-gradient(135deg,#006400 0%,#004d00 50%,#DC2626 100%)}
+body{background:#0B120D;color:#E7EFEA;font-family:system-ui,-apple-system,sans-serif}
+.card{background:#16211A;border:1px solid #26382E;border-radius:16px}
+input{background:#1E2F26;border:1px solid #2E4436;color:white}
+input::placeholder{color:#8AA696}
 </style>
 </head>
-<body class="bg-gray-50">
-
-<!-- TOP BAR -->
-<div class="ndc-green text-white text-center py-2 text-sm font-bold tracking-wide">NDC • NKawkaw CONSTITUENCY • EASTERN REGION • GHANA</div>
-
-<!-- NAV -->
-<header class="bg-white shadow sticky top-0 z-50">
-  <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-    <div class="flex items-center gap-3">
-      <div class="w-11 h-11 rounded-full bg-green-700 text-white flex items-center justify-center font-black text-xl border-4 border-red-600">N</div>
-      <div><h1 class="font-black leading-none text-lg">NDC NKawkaw</h1><p class="text-xs text-gray-500">Constituency Database</p></div>
-    </div>
-    <nav class="hidden md:flex gap-6 font-semibold text-sm">
-      <a href="#home" class="text-green-800">Home</a>
-      <a href="#executives">Executives</a>
-      <a href="#branches">Branches</a>
-      <a href="#members">Members</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a href="#join" class="bg-red-600 text-white px-4 py-2 rounded-full font-bold text-sm">Join NDC</a>
-  </div>
-</header>
-
-<!-- HERO -->
-<section id="home" class="hero-bg text-white">
-  <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 text-center">
-    <span class="bg-white/20 px-4 py-1 rounded-full text-sm font-bold">🇬🇭 Eye Zu • Eye Za • Unity, Stability & Development</span>
-    <h2 class="text-4xl md:text-6xl font-black mt-6 leading-tight">NDC Nkawkaw<br>Constituency Database</h2>
-    <p class="mt-4 text-lg opacity-90 max-w-2xl mx-auto">Official digital home for members, branches, executives, and activities of the National Democratic Congress in Nkawkaw Constituency.</p>
-    <div class="flex flex-wrap justify-center gap-3 mt-8">
-      <a href="#join" class="bg-white text-green-800 px-6 py-3 rounded-full font-black">Become A Member</a>
-      <a href="#branches" class="bg-red-600 px-6 py-3 rounded-full font-black">Find Your Branch</a>
-    </div>
-    <div class="grid grid-cols-3 max-w-lg mx-auto gap-4 mt-10">
-      <div class="bg-white/10 rounded-2xl p-4"><p class="text-3xl font-black">45+</p><p class="text-sm">Branches</p></div>
-      <div class="bg-white/10 rounded-2xl p-4"><p class="text-3xl font-black">2,500+</p><p class="text-sm">Members</p></div>
-      <div class="bg-white/10 rounded-2xl p-4"><p class="text-3xl font-black">17</p><p class="text-sm">Executives</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- EXECUTIVES -->
-<section id="executives" class="max-w-6xl mx-auto px-4 py-14">
-  <h3 class="text-3xl font-black text-center">Constituency Executives</h3>
-  <p class="text-center text-gray-500 mt-2">Meet the leadership team serving Nkawkaw</p>
-  <div class="grid md:grid-cols-3 gap-4 mt-8">
-    <div class="bg-white rounded-2xl shadow p-6 text-center"><div class="w-20 h-20 bg-green-100 rounded-full mx-auto flex items-center justify-center text-3xl">👤</div><h4 class="font-black mt-3">Constituency Chairman</h4><p class="text-gray-500 text-sm">Chairman</p><p class="text-green-700 font-bold mt-2">Nkawkaw Constituency</p></div>
-    <div class="bg-white rounded-2xl shadow p-6 text-center"><div class="w-20 h-20 bg-red-100 rounded-full mx-auto flex items-center justify-center text-3xl">👤</div><h4 class="font-black mt-3">Constituency Secretary</h4><p class="text-gray-500 text-sm">Secretary</p><p class="text-green-700 font-bold mt-2">Nkawkaw Constituency</p></div>
-    <div class="bg-white rounded-2xl shadow p-6 text-center"><div class="w-20 h-20 bg-green-100 rounded-full mx-auto flex items-center justify-center text-3xl">👤</div><h4 class="font-black mt-3">Constituency Organizer</h4><p class="text-gray-500 text-sm">Organizer</p><p class="text-green-700 font-bold mt-2">Nkawkaw Constituency</p></div>
-  </div>
-  <p class="text-center text-sm text-gray-400 mt-4">Tap the chairman to edit names in GitHub later. Send me the real names and I will update the code for you.</p>
-</section>
-
-<!-- BRANCHES -->
-<section id="branches" class="bg-white py-14">
-  <div class="max-w-6xl mx-auto px-4">
-    <h3 class="text-3xl font-black text-center">Our Branches</h3>
-    <div class="grid md:grid-cols-4 gap-3 mt-8">
-      <div class="border rounded-xl p-4 font-bold">📍 Nkawkaw Central</div>
-      <div class="border rounded-xl p-4 font-bold">📍 Nkawkaw Zongo</div>
-      <div class="border rounded-xl p-4 font-bold">📍 Nkawkaw Old Town</div>
-      <div class="border rounded-xl p-4 font-bold">📍 Nkawkaw New Town</div>
-      <div class="border rounded-xl p-4 font-bold">📍 Apotibubum</div>
-      <div class="border rounded-xl p-4 font-bold">📍 Atta Ne Atta</div>
-      <div class="border rounded-xl p-4 font-bold">📍 Obo Kwahu</div>
-      <div class="border rounded-xl p-4 font-bold">📍 + 37 More Branches</div>
-    </div>
-    <div class="mt-8 bg-green-50 border border-green-200 rounded-2xl p-5">
-      <h4 class="font-black">🔍 Search Your Branch</h4>
-      <input id="search" oninput="filterBranches()" placeholder="Type your area e.g. Zongo..." class="w-full mt-3 border rounded-xl px-4 py-3">
-      <p id="result" class="mt-3 font-bold text-green-800"></p>
-    </div>
-  </div>
-</section>
-
-<!-- MEMBERS / JOIN -->
-<section id="join" class="max-w-6xl mx-auto px-4 py-14">
-  <div class="grid md:grid-cols-2 gap-6">
-    <div class="bg-green-700 text-white rounded-3xl p-8">
-      <h3 class="text-3xl font-black">Join NDC Nkawkaw</h3>
-      <p class="mt-3 opacity-90">Fill this form and your branch organizer will contact you. You can also join via WhatsApp.</p>
-      <ul class="mt-5 space-y-2 font-semibold"><li>✅ Free to join</li><li>✅ Get your membership card</li><li>✅ Join branch meetings & activities</li></ul>
-      <a href="https://wa.me/233000000000" class="inline-block bg-white text-green-800 px-5 py-3 rounded-full font-black mt-6">Join on WhatsApp</a>
-    </div>
-    <form class="bg-white rounded-3xl shadow p-6 space-y-3" onsubmit="alert('Thank you! Your details have been received. Your organizer will contact you.'); return false;">
-      <h4 class="font-black text-xl">Membership Form</h4>
-      <input required placeholder="Full Name" class="w-full border rounded-xl px-4 py-3">
-      <input required placeholder="Phone / WhatsApp Number" class="w-full border rounded-xl px-4 py-3">
-      <input placeholder="Your Branch / Area" class="w-full border rounded-xl px-4 py-3">
-      <select class="w-full border rounded-xl px-4 py-3"><option>Select Gender</option><option>Male</option><option>Female</option></select>
-      <button class="w-full bg-red-600 text-white py-3 rounded-xl font-black">Submit Membership</button>
-    </form>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<footer id="contact" class="bg-black text-white py-10">
-  <div class="max-w-6xl mx-auto px-4 text-center">
-    <h3 class="font-black text-2xl">NDC Nkawkaw Constituency</h3>
-    <p class="text-gray-400 mt-2">Nkawkaw, Eastern Region, Ghana • Email: ndcnkawkaw@gmail.com</p>
-    <p class="text-sm text-gray-500 mt-4">© 2026 NDC Nkawkaw Constituency. All rights reserved. • Eye Zu, Eye Za!</p>
-  </div>
-</footer>
-
+<body>
+<div class="bg-[#0E6B2E] px-4 pt-4 pb-5 sticky top-0 z-20">
+<div class="max-w-2xl mx-auto flex items-center gap-3">
+<div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-3xl shrink-0">🌂</div>
+<div>
+<h1 class="font-black text-2xl leading-none">NKAWKAW CONSTITUENCY</h1>
+<p class="text-[13px] opacity-90 mt-1">National Democratic Congress · membership register · 26 wards · 176 branches</p>
+</div>
+</div>
+<p class="max-w-2xl mx-auto text-right text-sm mt-1 opacity-90">David Kpegah</p>
+</div>
+<div class="max-w-2xl mx-auto px-4 pb-20">
+<p class="text-xs tracking-[0.2em] text-red-400 font-bold mt-6">— CONSTITUENCY REGISTER</p>
+<h2 class="text-3xl font-black mt-1">Nkawkaw Constituency</h2>
+<div class="grid grid-cols-2 gap-3 mt-5">
+<div class="card p-4"><p class="text-xs tracking-widest text-gray-400">MEMBERS</p><p class="text-3xl font-black mt-1">1,579</p></div>
+<div class="card p-4"><p class="text-xs tracking-widest text-gray-400">MALE</p><p class="text-3xl font-black mt-1">1</p></div>
+<div class="card p-4"><p class="text-xs tracking-widest text-gray-400">FEMALE</p><p class="text-3xl font-black mt-1">0</p></div>
+<div class="card p-4"><p class="text-xs tracking-widest text-gray-400">NEED FIXING</p><p class="text-3xl font-black mt-1 text-red-400">1,578</p></div>
+<div class="card p-4"><p class="text-xs tracking-widest text-gray-400">WITH PHOTO</p><p class="text-3xl font-black mt-1">1</p></div>
+<div class="card p-4"><p class="text-xs tracking-widest text-gray-400">BRANCH EXECUTIVES</p><p class="text-3xl font-black mt-1 text-red-400">1,579 <span class="text-base text-gray-400 font-normal">of 1584</span></p></div>
+</div>
+<div class="card p-5 mt-4 border-l-4 !border-l-green-500">
+<p class="text-xs tracking-widest text-gray-400">CONSTITUENCY LEVEL</p>
+<h3 class="text-2xl font-black mt-1">Constituency Executives</h3>
+<p class="text-gray-400 mt-1">29 of 29 recorded · <span class="bg-red-500/20 text-red-300 px-2 py-0.5 rounded-full text-sm font-bold">28 need fixing</span></p>
+<button onclick="alert('Constituency Executives list coming soon')" class="bg-[#22C07A] text-black font-black px-6 py-2.5 rounded-lg mt-4">Open</button>
+</div>
+<h3 class="text-2xl font-black mt-10">Wards</h3>
+<p class="text-sm tracking-widest text-gray-400 mt-1">26 WARDS · 176 BRANCHES</p>
+<input id="search" oninput="filterWards()" placeholder="Find a ward, branch name or branch code" class="w-full rounded-xl px-4 py-4 mt-4 outline-none">
+<div class="card mt-4 overflow-hidden">
+<div class="flex justify-between px-4 py-3 text-xs tracking-widest text-gray-400 border-b border-[#26382E]"><span>NO. &nbsp;&nbsp; WARD</span><span>BRANCHES</span></div>
+<div id="wardList"></div>
+</div>
+<p class="text-center text-gray-500 text-sm mt-8">© 2026 NDC Nkawkaw Constituency • Eye Zu, Eye Za!</p>
+<a href="https://wa.me/233000000000" class="block text-center bg-green-600 font-black py-3 rounded-full mt-4">Join on WhatsApp</a>
+</div>
 <script>
-function filterBranches(){
-  let v=document.getElementById('search').value.toLowerCase();
-  document.getElementById('result').innerText = v ? "Showing results for: " + v + " — Contact your branch chairman to confirm." : "";
+const wards = [
+[1,"DOMEABRA NORTH",10],[2,"DOMEABRA SOUTH",8],[3,"ADOAGYIRI",7],[4,"ASUBONI",9],[5,"NEWTOWN",7],[6,"NSUTA",11],[7,"NKAWKAW AMANFROM",10],[8,"NKAWKAW CENTRAL",7],[9,"ASUOGYA",7],
+[10,"ATA-NE-ATA",9],[11,"ACCRA TOWN",7],[12,"AKUADWOO",8],[13,"ZONGO",7],[14,"ABEPOTIA/ODUMASE",7],
+[15,"JEJETI",6],[16,"APESIKA",2],[17,"KWAHU NSABAA/ASUBONI NO. 3",8],[18,"EKAWSO",4],[19,"ASUBONI RAILS",6],[20,"KWAMANG",9],[21,"ODUMASUA",5],[22,"APRADAN",5],[23,"FODOA",7],[24,"KWAHU DAA",2],[25,"AWEREGYA",4],[26,"JAMASI",4]
+];
+function render(list){
+document.getElementById('wardList').innerHTML = list.map(w=>`<div class="flex justify-between items-center px-4 py-3.5 border-b border-[#1E2F26]"><span class="flex gap-4"><span class="text-gray-400">${String(w[0]).padStart(2,'0')}</span><span class="font-bold">${w[1]}</span></span><span>${w[2]}</span></div>`).join('');
 }
+function filterWards(){
+let q=document.getElementById('search').value.toLowerCase();
+render(wards.filter(w=>w[1].toLowerCase().includes(q) || String(w[0]).includes(q)));
+}
+render(wards);
 </script>
 </body>
 </html>
