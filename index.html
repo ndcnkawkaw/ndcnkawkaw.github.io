@@ -1,69 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nkawkaw Constituency - NDC Membership Register</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-body{background:#0B120D;color:#E7EFEA;font-family:system-ui,-apple-system,sans-serif}
-.card{background:#16211A;border:1px solid #26382E;border-radius:16px}
-input{background:#1E2F26;border:1px solid #2E4436;color:white}
-input::placeholder{color:#8AA696}
-</style>
-</head>
-<body>
-<div class="bg-[#0E6B2E] px-4 pt-4 pb-5 sticky top-0 z-20">
-<div class="max-w-2xl mx-auto flex items-center gap-3">
-<div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-3xl shrink-0">🌂</div>
-<div>
-<h1 class="font-black text-2xl leading-none">NKAWKAW CONSTITUENCY</h1>
-<p class="text-[13px] opacity-90 mt-1">National Democratic Congress · membership register · 26 wards · 176 branches</p>
-</div>
-</div>
-<p class="max-w-2xl mx-auto text-right text-sm mt-1 opacity-90">David Kpegah</p>
-</div>
-<div class="max-w-2xl mx-auto px-4 pb-20">
-<p class="text-xs tracking-[0.2em] text-red-400 font-bold mt-6">— CONSTITUENCY REGISTER</p>
-<h2 class="text-3xl font-black mt-1">Nkawkaw Constituency</h2>
-<div class="grid grid-cols-2 gap-3 mt-5">
-<div class="card p-4"><p class="text-xs tracking-widest text-gray-400">MEMBERS</p><p class="text-3xl font-black mt-1">1,579</p></div>
-<div class="card p-4"><p class="text-xs tracking-widest text-gray-400">MALE</p><p class="text-3xl font-black mt-1">1</p></div>
-<div class="card p-4"><p class="text-xs tracking-widest text-gray-400">FEMALE</p><p class="text-3xl font-black mt-1">0</p></div>
-<div class="card p-4"><p class="text-xs tracking-widest text-gray-400">NEED FIXING</p><p class="text-3xl font-black mt-1 text-red-400">1,578</p></div>
-<div class="card p-4"><p class="text-xs tracking-widest text-gray-400">WITH PHOTO</p><p class="text-3xl font-black mt-1">1</p></div>
-<div class="card p-4"><p class="text-xs tracking-widest text-gray-400">BRANCH EXECUTIVES</p><p class="text-3xl font-black mt-1 text-red-400">1,579 <span class="text-base text-gray-400 font-normal">of 1584</span></p></div>
-</div>
-<div class="card p-5 mt-4 border-l-4 !border-l-green-500">
-<p class="text-xs tracking-widest text-gray-400">CONSTITUENCY LEVEL</p>
-<h3 class="text-2xl font-black mt-1">Constituency Executives</h3>
-<p class="text-gray-400 mt-1">29 of 29 recorded · <span class="bg-red-500/20 text-red-300 px-2 py-0.5 rounded-full text-sm font-bold">28 need fixing</span></p>
-<button onclick="alert('Constituency Executives list coming soon')" class="bg-[#22C07A] text-black font-black px-6 py-2.5 rounded-lg mt-4">Open</button>
-</div>
-<h3 class="text-2xl font-black mt-10">Wards</h3>
-<p class="text-sm tracking-widest text-gray-400 mt-1">26 WARDS · 176 BRANCHES</p>
-<input id="search" oninput="filterWards()" placeholder="Find a ward, branch name or branch code" class="w-full rounded-xl px-4 py-4 mt-4 outline-none">
-<div class="card mt-4 overflow-hidden">
-<div class="flex justify-between px-4 py-3 text-xs tracking-widest text-gray-400 border-b border-[#26382E]"><span>NO. &nbsp;&nbsp; WARD</span><span>BRANCHES</span></div>
-<div id="wardList"></div>
-</div>
-<p class="text-center text-gray-500 text-sm mt-8">© 2026 NDC Nkawkaw Constituency • Eye Zu, Eye Za!</p>
-<a href="https://wa.me/233000000000" class="block text-center bg-green-600 font-black py-3 rounded-full mt-4">Join on WhatsApp</a>
-</div>
-<script>
-const wards = [
-[1,"DOMEABRA NORTH",10],[2,"DOMEABRA SOUTH",8],[3,"ADOAGYIRI",7],[4,"ASUBONI",9],[5,"NEWTOWN",7],[6,"NSUTA",11],[7,"NKAWKAW AMANFROM",10],[8,"NKAWKAW CENTRAL",7],[9,"ASUOGYA",7],
-[10,"ATA-NE-ATA",9],[11,"ACCRA TOWN",7],[12,"AKUADWOO",8],[13,"ZONGO",7],[14,"ABEPOTIA/ODUMASE",7],
-[15,"JEJETI",6],[16,"APESIKA",2],[17,"KWAHU NSABAA/ASUBONI NO. 3",8],[18,"EKAWSO",4],[19,"ASUBONI RAILS",6],[20,"KWAMANG",9],[21,"ODUMASUA",5],[22,"APRADAN",5],[23,"FODOA",7],[24,"KWAHU DAA",2],[25,"AWEREGYA",4],[26,"JAMASI",4]
-];
-function render(list){
-document.getElementById('wardList').innerHTML = list.map(w=>`<div class="flex justify-between items-center px-4 py-3.5 border-b border-[#1E2F26]"><span class="flex gap-4"><span class="text-gray-400">${String(w[0]).padStart(2,'0')}</span><span class="font-bold">${w[1]}</span></span><span>${w[2]}</span></div>`).join('');
-}
-function filterWards(){
-let q=document.getElementById('search').value.toLowerCase();
-render(wards.filter(w=>w[1].toLowerCase().includes(q) || String(w[0]).includes(q)));
-}
-render(wards);
-</script>
-</body>
-</html>
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyDHWxVwJzdGz7OEMsaw1nEBJQHXoMwEPLg",
+  authDomain: "ndc-nkawkaw.firebaseapp.com",
+  projectId: "ndc-nkawkaw",
+  storageBucket: "ndc-nkawkaw.firebasestorage.app",
+  messagingSenderId: "131805339890",
+  appId: "1:131805339890:web:d8c5cfe2a51e8ea807f06b"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
