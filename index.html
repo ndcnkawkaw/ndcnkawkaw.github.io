@@ -1,9 +1,51 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NDC Nkawkaw - Dynamic Register</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{background:#0B120D;color:#E7EFEA;font-family:system-ui} .card{background:#16211A;border:1px solid #26382E;border-radius:16px} input,select{background:#1E2F26;border:1px solid #2E4436;color:white}</style>
+</head>
+<body>
+<div class="bg-[#0E6B2E] px-4 py-4 sticky top-0 z-20">
+<div class="max-w-2xl mx-auto flex justify-between items-center">
+<div class="flex gap-3 items-center"><div class="w-11 h-11 bg-white rounded-full flex items-center justify-center text-2xl">🌂</div><div><h1 class="font-black text-xl">NKAWKAW CONSTITUENCY</h1><p class="text-xs opacity-90">Dynamic Membership Register</p></div></div>
+<button id="loginBtn" onclick="showLogin()" class="bg-white text-green-800 font-black px-4 py-2 rounded-full text-sm">Executive Login</button>
+<button id="logoutBtn" onclick="logout()" class="hidden bg-red-600 font-black px-4 py-2 rounded-full text-sm">Logout</button>
+</div>
+</div>
+<div class="max-w-2xl mx-auto px-4 pb-20">
+<div class="mt-6">
+<h2 class="text-2xl font-black">Find Your Name</h2>
+<p class="text-gray-400 text-sm mt-1">Search by your name to confirm your membership. Members cannot edit.</p>
+<input id="searchInput" oninput="searchMembers()" placeholder="Type your full name e.g. Kwame Mensah" class="w-full rounded-xl px-4 py-4 mt-4 outline-none">
+<div id="publicResults" class="mt-4 space-y-3"></div>
+</div>
+<div id="loginBox" class="card p-5 mt-6 hidden">
+<h3 class="font-black text-xl">Executive Login Only</h3>
+<input id="email" placeholder="Executive Email" class="w-full rounded-lg px-4 py-3 mt-4">
+<input id="password" type="password" placeholder="Password" class="w-full rounded-lg px-4 py-3 mt-3">
+<button onclick="login()" class="bg-[#22C07A] text-black font-black w-full py-3 rounded-lg mt-4">Login</button>
+<p id="loginError" class="text-red-400 text-sm mt-2"></p>
+</div>
+<div id="adminBox" class="hidden mt-8">
+<div class="card p-5">
+<h3 class="font-black text-xl">Add / Edit Member - Executives Only</h3>
+<input id="mName" placeholder="Full Name" class="w-full rounded-lg px-4 py-3 mt-4">
+<select id="mWard" class="w-full rounded-lg px-4 py-3 mt-3"><option>DOMEABRA NORTH</option><option>DOMEABRA SOUTH</option><option>ADOAGYIRI</option><option>ASUBONI</option><option>NEWTOWN</option><option>NSUTA</option><option>NKAWKAW AMANFROM</option><option>NKAWKAW CENTRAL</option><option>ASUOGYA</option><option>ATA-NE-ATA</option><option>ACCRA TOWN</option><option>AKUADWOO</option><option>ZONGO</option><option>ABEPOTIA/ODUMASE</option><option>JEJETI</option><option>APESIKA</option><option>KWAHU NSABAA/ASUBONI NO. 3</option><option>EKAWSO</option><option>ASUBONI RAILS</option><option>KWAMANG</option><option>ODUMASUA</option><option>APRADAN</option><option>FODOA</option><option>KWAHU DAA</option><option>AWEREGYA</option><option>JAMASI</option></select>
+<input id="mBranch" placeholder="Branch Name e.g. Zongo Central" class="w-full rounded-lg px-4 py-3 mt-3">
+<input id="mPhone" placeholder="Phone (Executives Only - Hidden from Public)" class="w-full rounded-lg px-4 py-3 mt-3">
+<button onclick="addMember()" class="bg-[#22C07A] text-black font-black w-full py-3 rounded-lg mt-4">Save Member</button>
+</div>
+<div class="mt-6"><h3 class="font-black text-xl">All Members (Executives)</h3><div id="adminList" class="mt-3 space-y-2"></div></div>
+</div>
+<p class="text-center text-gray-500 text-sm mt-10">© 2026 NDC Nkawkaw • Eye Zu, Eye Za!</p>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyDHWxVwJzdGz7OEMsaw1nEBJQHXoMwEPLg",
   authDomain: "ndc-nkawkaw.firebaseapp.com",
@@ -12,6 +54,36 @@ const firebaseConfig = {
   messagingSenderId: "131805339890",
   appId: "1:131805339890:web:d8c5cfe2a51e8ea807f06b"
 };
-
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+window.showLogin = () => document.getElementById('loginBox').classList.toggle('hidden');
+window.login = async () => {
+  try { await signInWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('password').value); }
+  catch(e){ document.getElementById('loginError').innerText = e.message; }
+};
+window.logout = async () => { await signOut(auth); location.reload(); };
+onAuthStateChanged(auth, async (user) => {
+  if(user){ document.getElementById('adminBox').classList.remove('hidden'); document.getElementById('loginBox').classList.add('hidden'); document.getElementById('loginBtn').classList.add('hidden'); document.getElementById('logoutBtn').classList.remove('hidden'); loadAdmin(); }
+});
+window.addMember = async () => {
+  const name = document.getElementById('mName').value.trim();
+  if(!name) return alert("Enter name");
+  await addDoc(collection(db,"members"), { name, ward: document.getElementById('mWard').value, branch: document.getElementById('mBranch').value, phone: document.getElementById('mPhone').value, createdAt: new Date() });
+  alert("Member Saved!"); document.getElementById('mName').value=""; document.getElementById('mBranch').value=""; loadAdmin();
+};
+async function loadAdmin(){
+  const snap = await getDocs(query(collection(db,"members"), orderBy("name")));
+  document.getElementById('adminList').innerHTML = snap.docs.map(d=>{ const m=d.data(); return `<div class="card p-3 flex justify-between"><div><b>${m.name}</b><p class="text-xs text-gray-400">${m.ward} • ${m.branch} • ${m.phone||''}</p></div><button onclick="delMember('${d.id}')" class="text-red-400 font-bold">Delete</button></div>` }).join('');
+}
+window.delMember = async (id) => { if(confirm("Delete this member?")){ await deleteDoc(doc(db,"members",id)); loadAdmin(); } };
+window.searchMembers = async () => {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  if(q.length < 3){ document.getElementById('publicResults').innerHTML=""; return; }
+  const snap = await getDocs(collection(db,"members"));
+  const found = snap.docs.map(d=>d.data()).filter(m=>m.name.toLowerCase().includes(q));
+  document.getElementById('publicResults').innerHTML = found.length ? found.map(m=>`<div class="card p-4"><b>${m.name}</b><p class="text-sm text-gray-400">${m.ward} • ${m.branch}</p><span class="bg-green-500/20 text-green-300 px-2 py-1 rounded-full text-xs font-bold">VERIFIED MEMBER</span></div>`).join('') : `<p class="text-gray-400">No member found with that name. Contact your Branch Executive.</p>`;
+};
+</script>
+</body>
+</html>
